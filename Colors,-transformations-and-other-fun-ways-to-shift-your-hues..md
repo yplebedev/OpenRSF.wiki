@@ -1,0 +1,59 @@
+# Color
+
+Color transformations are a somewhat complicated matter, and I won't even pretend to know it well, so to avoid confusion and lower the rate of error, this module contains industry-leading, battle-tested color ops, most of which are ports or baked LUTS. 
+
+## Color spaces
+
+The BackBuffer contains data in an sRGB format in most titles. We recommend the developer to conditionally handle scRGB and other types of HDR data explicitly using [preprocessors](https://github.com/crosire/reshade-shaders/blob/slim/REFERENCE.md#macros). But for simplicity's sake, the header provides you with automagical transformers and getter. Most color space definitions are ported directly from [OpenColorIO](https://github.com/AcademySoftwareFoundation/OpenColorIO). Defined are transformations for:
+
+1. [sRGB](https://www.color.org/chardata/rgb/srgb.xalter)
+2. Linear sRGB (identical to sRGB, minus the EOTF)
+3. [scRGB](https://www.color.org/chardata/rgb/scrgb.xalter)
+4. [HDR10 ST2084](https://hdr10plus.org/wp-content/uploads/2024/01/HDR10_Ecosystem_Whitepaper.pdf)
+5. HDR10 HL
+6. [CIE XYZ](https://en.wikipedia.org/wiki/CIE_1931_color_space)
+7. [OkLab and OkLCh](https://bottosson.github.io/posts/oklab/)
+8. ACEScg
+9. [Rec. 709](https://www.color.org/rec709.xalter)
+
+We recommend transforming into a wide-gamut scene-referred space, by first going linear, and then optionally applying one of of the predefined inverse-tonemappers, and transforming into something like ACEScg for general workflows, and OkLab for color processing. Before presenting, the image must be tonemapped, as automatic clamping is hardly useful, and transformed into its native color space. Make sure to mirror the order of operations, essentially keeping track of a transformation "stack".
+
+## Inverse Tonemapping
+
+Inverse tonemapping serves to attempt to recover game HDR data, or make it up, with an ad-hoc function. We provide a few useful ones:
+
+1. Log exposure
+2. Luma-aware Reinhard
+3. [Lottes](https://www.shadertoy.com/view/Xdd3Rr)
+
+While extra efforts could be made to match some common operators, it's relatively niche as a use-case.
+
+We also recommend pairing an inverse tonemapper with the same one. This helps protect the image's original contrast, whitepoint and exposure. Strafing off of this general rule may lead to perceptually nicer images, particularly because of the filmic toe.
+
+## Tonemappers
+
+A large collection of tonemappers is provided. This is because for the few times where you will "just tonemap", getting the perfect look for a certain scenario may be desired. Always pair a tonemapper with HDR data! Some tonemappers take in a specific color space. Failing to transform those correctly will create noticeably incorrect colors.
+
+1. Luma-aware Reinhard
+2. Log exposure
+3. [Lottes](https://www.shadertoy.com/view/Xdd3Rr)
+4. [Narkowicz ACES fit](https://knarkowicz.wordpress.com/2016/01/06/aces-filmic-tone-mapping-curve/)
+5. [Baking Lab ACES](https://github.com/TheRealMJP/BakingLab/blob/master/BakingLab/ACES.hlsl)
+6. [Legacy Unreal Engine ACES port](https://github.com/yplebedev/UjelFX-ReShade-Effect-Pack-by-BFB/blob/d2e5713343b4f50175f4fd83e2c91a416c379b95/reshade-shaders/Shaders/UjelFX/UjelFX_includes/UjelUtilities.fxh#L74)
+7. ACES 2.0 (OCIO defined)
+8. [AgX](https://github.com/sobotka/AgX-S2O3)
+9. [GT7](https://blog.selfshadow.com/publications/s2025-shading-course/pdi/supplemental/gt7_tone_mapping.cpp)
+10. [Uncharted 2](http://filmicworlds.com/blog/filmic-tonemapping-operators/)
+
+While, when applicable, actual arithmetic transforms are used, in case of specific and complex transforms we bake LUTs from OCIO. This unfortunately incurs a pretty high memory cost.
+
+If you'd like to use a tonemapper that doesn't implicitly collapse the color space, stick to ACES fits and the few simple ones we invert.
+
+## Good Practices
+
+1. Use the simplest and shortest set of transforms unless absolutely necessary
+2. Keep all actual internal math in HDR
+3. Do color correction in perceptual color spaces
+4. Separate luminance and color operations
+   4.1 Abuse OkLab
+5. Explicitly transform; while automatic methods do exist on the preprocessor base, it's highly **not **recommended to use them for large projects
