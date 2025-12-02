@@ -55,5 +55,6 @@ If you'd like to use a tonemapper that doesn't implicitly collapse the color spa
 2. Keep all actual internal math in HDR
 3. Do color correction in perceptual color spaces
 4. Separate luminance and color operations
+
    4.1 Abuse OkLab
-5. Explicitly transform; while automatic methods do exist on the preprocessor base, it's highly **not **recommended to use them for large projects
+5. Explicitly transform; while automatic methods do exist on the preprocessor base, it's highly **not** recommended to use them for large projects
