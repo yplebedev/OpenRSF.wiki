@@ -18,6 +18,8 @@ The BackBuffer contains data in an sRGB format in most titles. We recommend the 
 
 We recommend transforming into a wide-gamut scene-referred space, by first going linear, and then optionally applying one of of the predefined inverse-tonemappers, and transforming into something like ACEScg for general workflows, and OkLab for color processing. Before presenting, the image must be tonemapped, as automatic clamping is hardly useful, and transformed into its native color space. Make sure to mirror the order of operations, essentially keeping track of a transformation "stack".
 
+Keep in mind that mos tonemappers are meant to operate in linear, so apply gamma correction before using them!
+
 ## Inverse Tonemapping
 
 Inverse tonemapping serves to attempt to recover game HDR data, or make it up, with an ad-hoc function. We provide a few useful ones:
