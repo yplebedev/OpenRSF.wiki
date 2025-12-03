@@ -4,6 +4,7 @@ We also include precomputed gaussian weights and offsets in
 1. 3x3
 2. 5x5
 3. 7x7
+
 windows. The values must be normalized for energy conservation and preservation.
 
 Uniforms are generally reserved for... uniform stuff. For future support, things like FOV are defined as one. This is done in order so that an addon may _force_ a certain value, but it defaults to 90.
