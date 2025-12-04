@@ -11,5 +11,5 @@ Please keep in mind that _real-time_ optical flow is largely [Jak0bW's work](htt
 ## Good practices
 
 1. Subpixel flow generation isn’t mandatory, but is highly advised for TAA support
-2. On use, rejection masks have to be expanded by one pixel.
+2. On use, rejection masks may have to be expanded by one pixel.
 
