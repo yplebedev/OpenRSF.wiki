@@ -1,3 +1,5 @@
+## Abstract
+
 A lot of modern applications require some form of random numbers. Uses include Monte-Carlo (GI, AO), and dithering/debanding. The standard defines a few practical approaches.
 
 1. [Hash](https://www.shadertoy.com/view/4djSRW)
