@@ -1,3 +1,5 @@
+## Abstract
+
 Since ReShade doesn't come with a math library, some constants have been header-defined. Constants are defined in ALL_CAPS_SNAKE, with the const keyword where possible. Hash-defs tend to have hard-to-debug issues, so this is entirely for stability's sake.
 
 We also include precomputed gaussian weights and offsets in 
