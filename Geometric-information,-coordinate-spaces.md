@@ -1,3 +1,5 @@
+## Abstract
+
 ReShade provides two outputs for us developers:
 
 1. Back Buffer
@@ -26,4 +28,4 @@ As performance of techniques like GI is important, the header provides as way to
 
 ## Filtered Normals
 
-The normals as generated from depth lack geometric detail that games might inherently have. Whatever the implementation is for the game, the end result is a shaded fragment. By employing a set of heuristics (i.e., crevices are dark and the all detail is limited to high-frequency only), implementations may compute an approximation, helping the look of otherwise flat surfaces.
+The normals as generated from depth lack geometric detail that games might inherently have. Whatever the implementation is for the game, the end result is a shaded fragment. By employing a set of heuristics (i.e., crevices are dark and the all detail is limited to high-frequency only), implementations may compute an approximation, helping the look of otherwise flat surfaces. We define two types a filtering; the first one is smoothing (large-scale edge-aware filter), and textured, which adds detail from the BackBuffer into normals.
