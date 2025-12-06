@@ -8,6 +8,12 @@ The way optical flow is done is entirely up to the implementation but, they must
 
 Please keep in mind that _real-time_ optical flow is largely [Jak0bW's work](https://github.com/JakobPCoder).
 
+## Docs
+
+    texture tMotion { RES(1); Format = RGBA16F; };
+    sampler sMotion { Texture = tMotion; };
+	
+
 ## Good practices
 
 1. Subpixel flow generation isn’t mandatory, but is highly advised for TAA support
