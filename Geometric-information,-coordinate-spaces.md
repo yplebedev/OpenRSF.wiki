@@ -29,3 +29,31 @@ As performance of techniques like GI is important, the header provides as way to
 ## Filtered Normals
 
 The normals as generated from depth lack geometric detail that games might inherently have. Whatever the implementation is for the game, the end result is a shaded fragment. By employing a set of heuristics (i.e., crevices are dark and the all detail is limited to high-frequency only), implementations may compute an approximation, helping the look of otherwise flat surfaces. We define two types a filtering; the first one is smoothing (large-scale edge-aware filter), and textured, which adds detail from the BackBuffer into normals.
+
+## Docs
+### Depth
+    texture tDepth0 { RES(1); Format = R16; };
+	sampler sDepth0 { Texture = tDepth0; };
+	
+	texture tDepth1 { RES(2); Format = R16; };
+	sampler sDepth1 { Texture = tDepth1; };
+	
+	texture tDepth2 { RES(4); Format = R16; MipLevels = 4; };
+	sampler sDepth2 { Texture = tDepth2; MinLOD = 0.0f; MaxLOD = 1000.0f; };
+
+### Normals
+
+    texture tSmoothN { RES(1); Format = RG16; };
+	sampler sSmoothN { Texture = tSmoothN; };
+	
+	texture tTexN { RES(1); Format = RG16; };
+	sampler sTexN { Texture = tTexN; };
+	
+	texture tNormal0 { RES(1); Format = RG16; };
+	sampler sNormal0 { Texture = tNormal0; };
+	
+	texture tNormal1 { RES(2); Format = RG16; };
+	sampler sNormal1 { Texture = tNormal1; };
+	
+	texture tNormal2 { RES(4); Format = RG16; MipLevels = 4; };
+	sampler sNormal2 { Texture = tNormal2; MinLOD = 0.0f; MaxLOD = 1000.0f; };
