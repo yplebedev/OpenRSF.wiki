@@ -19,6 +19,11 @@ Noise getters must consume VPOS.
 
 Everything but STBN must never be written to by implementations.
 
+## Docs
+
+    texture tSTBN { Width = 128; Height = 128; Format = R8; };
+    sampler sSTBN { Texture = tSTBN; };
+
 ## Good Practices
 
 1. Do not inject randomness everywhere. If you add random, you get random.
