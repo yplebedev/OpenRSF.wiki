@@ -4,7 +4,8 @@ Albedo is, unfortunately, always multiplied with light before being written to t
 
 ## Docs
 
-1. tAlbedo/sAlbedo, RGB10A2, fullres
+	texture tAlbedo { RES(1); Format = RGB10A2; };
+	sampler sAlbedo { Texture = tAlbedo; };
 
 ## Good practices
 
