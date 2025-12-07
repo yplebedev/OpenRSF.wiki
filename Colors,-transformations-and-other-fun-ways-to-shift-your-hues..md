@@ -10,11 +10,10 @@ The BackBuffer contains data in an sRGB format in most titles. We recommend the 
 2. Linear sRGB (identical to sRGB, minus the EOTF)
 3. [scRGB](https://www.color.org/chardata/rgb/scrgb.xalter)
 4. [HDR10 ST2084](https://hdr10plus.org/wp-content/uploads/2024/01/HDR10_Ecosystem_Whitepaper.pdf)
-5. HDR10 HL
-6. [CIE XYZ](https://en.wikipedia.org/wiki/CIE_1931_color_space)
-7. [OkLab and OkLCh](https://bottosson.github.io/posts/oklab/)
-8. ACEScg
-9. [Rec. 709](https://www.color.org/rec709.xalter)
+5. [CIE XYZ](https://en.wikipedia.org/wiki/CIE_1931_color_space)
+6. [OkLab and OkLCh](https://bottosson.github.io/posts/oklab/)
+7. ACEScg
+8. [Rec. 709](https://www.color.org/rec709.xalter)
 
 We recommend transforming into a wide-gamut scene-referred space, by first going linear, and then optionally applying one of of the predefined inverse-tonemappers, and transforming into something like ACEScg for general workflows, and OkLab for color processing. Before presenting, the image must be tonemapped, as automatic clamping is hardly useful, and transformed into its native color space. Make sure to mirror the order of operations, essentially keeping track of a transformation "stack".
 
