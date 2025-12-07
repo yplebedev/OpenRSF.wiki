@@ -7,7 +7,7 @@ Color transformations are a somewhat complicated matter, and I won't even preten
 The BackBuffer contains data in an sRGB format in most titles. We recommend the developer to conditionally handle scRGB and other types of HDR data explicitly using [preprocessors](https://github.com/crosire/reshade-shaders/blob/slim/REFERENCE.md#macros). But for simplicity's sake, the header provides you with automagical transformers and getter. Most color space definitions are ported directly from [OpenColorIO](https://github.com/AcademySoftwareFoundation/OpenColorIO). Defined are transformations for:
 
 1. [sRGB](https://www.color.org/chardata/rgb/srgb.xalter)
-2. Linear sRGB (identical to sRGB, minus the EOTF)
+2. Linear sRGB (identical to sRGB, minus the EOTF, not normalized)
 3. [scRGB](https://www.color.org/chardata/rgb/scrgb.xalter)
 4. [HDR10 ST2084](https://hdr10plus.org/wp-content/uploads/2024/01/HDR10_Ecosystem_Whitepaper.pdf)
 5. [CIE XYZ](https://en.wikipedia.org/wiki/CIE_1931_color_space)
