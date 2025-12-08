@@ -2,7 +2,7 @@
 
 Welcome to your first OpenRSF shader adventure! This tutorial won’t cover the very, very basics of GP and ReShade, so please check in with officially bundled ReShade shaders (note; not the installer shaders, but the official ones such as DisplayDepth)
 
-## Testing albedo
+## Testing install; Albedo
 
 To start off, create a new *.fx* file in some searched path as you would usually. Then, simply include the header provided by the repo. You may redistribute it alongside any of your projects, free of charge. You may, although probably shouldn't, modify it! 
 
@@ -40,3 +40,10 @@ If you succeed, you will get a smeary in motion version of your image. You shoul
 If you succeed, you should now have a relatively sharp in motion effect, as we are now properly rejecting history. However, some ghosting will still be present, as implementations are likely not running geometric tests for rejection.
 
 **Why is this useful? Clearly we can’t actually “anti-alias” the image?** Imagine we are trying to approximate an integral with Monté-Carlo. If every pixel is calculating its own, independent estimate, we get noise. Noise in the final image is rarely desired, so we need to filter it out. The simplest way is to employ spatial filters; because similar data lies next to each other, we can essentially blur the image, lowering the error, at the cost of sharpness. This sharpness tradeoff isn’t ideal, but thankfully, the temporal filter helps a ton with that. By using the history from the previous frames, we essentially accumulate many estimates. If the estimation is uncorrelated and unbiased, we approach a better estimate of an integral. Grading how much better we can get is a bit hard, however. But it can launch the quality of certain traditionally slow effects into the stratosphere.
+
+## Testing geometry
+The primary thing we need to test is the availability and correctness of position. First, set up the depth buffer. Ensure it’s correct using DisplayDepth. Close up stuff should be black, distant whiter. Floors should be green. If you see bands, try flipping log depth. Lastly, the edges should line up with the image edges.
+
+Let’s jump into our testing shader again. Start off by decoding and outputting normals, but remap -1:1 to 0:1. If you set everything up correctly, you may notice that your floor is pink, and ceilings green. This lines up with the standard. 
+
+Let’s now output position. You should see a cross in the center of your screen cutting through. The cross should get sharper further away. From there, apply common sense and try some transforms, and see if they check out.
