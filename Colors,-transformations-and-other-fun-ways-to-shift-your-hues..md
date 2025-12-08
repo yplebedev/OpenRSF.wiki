@@ -24,18 +24,18 @@ Keep in mind that mos tonemappers are meant to operate in linear, so apply gamma
 Inverse tonemapping serves to attempt to recover game HDR data, or make it up, with an ad-hoc function. We provide a few useful ones:
 
 1. Log exposure
-2. Luma-aware Reinhard
+2. [Luma-aware Reinhard](https://github.com/yplebedev/UjelFX-ReShade-Effect-Pack-by-BFB/blob/d2e5713343b4f50175f4fd83e2c91a416c379b95/reshade-shaders/Shaders/UjelFX/UjelFX_includes/UjelUtilities.fxh#L58)
 3. [Lottes](https://www.shadertoy.com/view/Xdd3Rr)
 
 While extra efforts could be made to match some common operators, it's relatively niche as a use-case.
 
-We also recommend pairing an inverse tonemapper with the same one. This helps protect the image's original contrast, whitepoint and exposure. Strafing off of this general rule may lead to perceptually nicer images, particularly because of the filmic toe.
+We also recommend pairing an inverse tonemapper with the same one for tonemapping. This helps protect the image's original contrast, whitepoint and exposure. Strafing off of this general rule may lead to perceptually nicer images, particularly because of the filmic toe. However, this makes things like bloom would now have less consistent results as the added complexity screws with luminance levels.
 
 ## Tonemappers
 
-A large collection of tonemappers is provided. This is because for the few times where you will "just tonemap", getting the perfect look for a certain scenario may be desired. Always pair a tonemapper with HDR data! Some tonemappers take in a specific color space. Failing to transform those correctly will create noticeably incorrect colors.
+A large collection of tonemappers is provided. This is because for the few times where you will "just tonemap", getting the perfect look for a certain scenario may be desired. Always pair a tonemapper with HDR data! Some tonemappers may take in a specific color space. Failing to transform those correctly will create noticeably incorrect colors.
 
-1. Luma-aware Reinhard
+1. [Luma-aware Reinhard](https://github.com/yplebedev/UjelFX-ReShade-Effect-Pack-by-BFB/blob/d2e5713343b4f50175f4fd83e2c91a416c379b95/reshade-shaders/Shaders/UjelFX/UjelFX_includes/UjelUtilities.fxh#L58)
 2. Log exposure
 3. [Lottes](https://www.shadertoy.com/view/Xdd3Rr)
 4. [Narkowicz ACES fit](https://knarkowicz.wordpress.com/2016/01/06/aces-filmic-tone-mapping-curve/)
