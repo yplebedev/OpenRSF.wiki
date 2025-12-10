@@ -41,7 +41,7 @@ A large collection of tonemappers is provided. This is because for the few times
 4. [Narkowicz ACES fit](https://knarkowicz.wordpress.com/2016/01/06/aces-filmic-tone-mapping-curve/)
 5. [Baking Lab ACES](https://github.com/TheRealMJP/BakingLab/blob/master/BakingLab/ACES.hlsl)
 6. [Legacy Unreal Engine ACES port](https://github.com/yplebedev/UjelFX-ReShade-Effect-Pack-by-BFB/blob/d2e5713343b4f50175f4fd83e2c91a416c379b95/reshade-shaders/Shaders/UjelFX/UjelFX_includes/UjelUtilities.fxh#L74)
-7. ACES 2.0 (OCIO defined)
+7. ACES 2.0
 8. [AgX](https://github.com/sobotka/AgX-S2O3)
 9. [GT7](https://blog.selfshadow.com/publications/s2025-shading-course/pdi/supplemental/gt7_tone_mapping.cpp)
 10. [Uncharted 2](http://filmicworlds.com/blog/filmic-tonemapping-operators/)
