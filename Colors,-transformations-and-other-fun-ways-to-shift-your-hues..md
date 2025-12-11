@@ -39,14 +39,12 @@ A large collection of tonemappers is provided. This is because for the few times
 2. Log exposure
 3. [Lottes](https://www.shadertoy.com/view/Xdd3Rr)
 4. [Legacy Unreal Engine ACES port](https://github.com/yplebedev/UjelFX-ReShade-Effect-Pack-by-BFB/blob/d2e5713343b4f50175f4fd83e2c91a416c379b95/reshade-shaders/Shaders/UjelFX/UjelFX_includes/UjelUtilities.fxh#L74)
-5. ACES 2.0
+5. ACES 2.0 - ToDo, not yet
 6. [AgX](https://github.com/sobotka/AgX-S2O3)
 7. [GT7](https://blog.selfshadow.com/publications/s2025-shading-course/pdi/supplemental/gt7_tone_mapping.cpp)
 8. [Uncharted 2](http://filmicworlds.com/blog/filmic-tonemapping-operators/)
 
 While, when applicable, actual arithmetic transforms are used, in case of specific and complex transforms we bake LUTs from OCIO. This unfortunately incurs a pretty high memory cost.
-
-If you'd like to use a tonemapper that doesn't implicitly collapse the color space, stick to ACES fits and the few simple ones we invert.
 
 ## Good Practices
 
