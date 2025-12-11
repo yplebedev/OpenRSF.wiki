@@ -13,7 +13,6 @@ The BackBuffer contains data in an sRGB format in most titles. We recommend the 
 5. [CIE XYZ](https://en.wikipedia.org/wiki/CIE_1931_color_space)
 6. [OkLab and OkLCh](https://bottosson.github.io/posts/oklab/)
 7. [ACEScg](https://docs.acescentral.com/encodings/acescg/#naming-convention)
-8. [Rec. 709](https://www.color.org/rec709.xalter)
 
 We recommend transforming into a wide-gamut scene-referred space, by first going linear, and then optionally applying one of of the predefined inverse-tonemappers, and transforming into something like ACEScg for general workflows, and OkLab for color processing. Before presenting, the image must be tonemapped, as automatic clamping is hardly useful, and transformed into its native color space. Make sure to mirror the order of operations, essentially keeping track of a transformation "stack".
 
