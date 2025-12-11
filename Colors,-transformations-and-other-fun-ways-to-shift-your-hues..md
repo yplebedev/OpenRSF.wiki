@@ -46,6 +46,24 @@ A large collection of tonemappers is provided. This is because for the few times
 
 While, when applicable, actual arithmetic transforms are used, in case of specific and complex transforms we bake LUTs from OCIO. This unfortunately incurs a pretty high memory cost.
 
+## Docs
+Have fun learning the names!
+
+    float3 getAutoLSRGB(float3 BackBufferColor)
+    float3 getInverse(float3 ToDisplay)
+    float3 getSRGB(float3 linearSRGB)
+    float3 getLSRGB(float3 sRGB)
+    float3 lin2ok(float3 c)
+    float3 ok2lin(float3 c)
+    float3 lsrbg2xyz(float3 rgb)
+    float3 xyz2lsrgb(float3 xyz)
+    float3 xyz2aces2065(float3 xyz)
+    float3 aces20652cg(float3 ACES2065_1)
+    float3 cg2aces2065(float3 cg)
+    float3 aces20652xyz(float3 ACES2065_1)
+    float3 xyz2cg(float3 xyz)
+    float3 cg2xyz(float3 cg)
+
 ## Good Practices
 
 1. Use the simplest and shortest set of transforms unless absolutely necessary
