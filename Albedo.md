@@ -6,6 +6,7 @@ Albedo is, unfortunately, always multiplied with light before being written to t
 
 	texture tAlbedo { RES(1); Format = RGB10A2; };
 	sampler sAlbedo { Texture = tAlbedo; };
+    float3 getAlbedo(float2 uv)
 
 ## Good practices
 
