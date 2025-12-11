@@ -22,7 +22,7 @@ Keep in mind that mos tonemappers are meant to operate in linear, so apply gamma
 
 Inverse tonemapping serves to attempt to recover game HDR data, or make it up, with an ad-hoc function. We provide a few useful ones:
 
-1. Log exposure
+1. Log exposure // ToDo
 2. [Luma-aware Reinhard](https://github.com/yplebedev/UjelFX-ReShade-Effect-Pack-by-BFB/blob/d2e5713343b4f50175f4fd83e2c91a416c379b95/reshade-shaders/Shaders/UjelFX/UjelFX_includes/UjelUtilities.fxh#L58)
 3. [Lottes](https://www.shadertoy.com/view/Xdd3Rr)
 
@@ -35,7 +35,7 @@ We also recommend pairing an inverse tonemapper with the same one for tonemappin
 A large collection of tonemappers is provided. This is because for the few times where you will "just tonemap", getting the perfect look for a certain scenario may be desired. Always pair a tonemapper with HDR data! Some tonemappers may take in a specific color space. Failing to transform those correctly will create noticeably incorrect colors.
 
 1. [Luma-aware Reinhard](https://github.com/yplebedev/UjelFX-ReShade-Effect-Pack-by-BFB/blob/d2e5713343b4f50175f4fd83e2c91a416c379b95/reshade-shaders/Shaders/UjelFX/UjelFX_includes/UjelUtilities.fxh#L58)
-2. Log exposure
+2. Log exposure // ToDo
 3. [Lottes](https://www.shadertoy.com/view/Xdd3Rr)
 4. [Legacy Unreal Engine ACES port](https://github.com/yplebedev/UjelFX-ReShade-Effect-Pack-by-BFB/blob/d2e5713343b4f50175f4fd83e2c91a416c379b95/reshade-shaders/Shaders/UjelFX/UjelFX_includes/UjelUtilities.fxh#L74)
 5. ACES 2.0 - ToDo, not yet
