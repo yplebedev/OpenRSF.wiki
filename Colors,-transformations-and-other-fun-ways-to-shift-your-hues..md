@@ -45,7 +45,7 @@ A large collection of tonemappers is provided. This is because for the few times
 
 While, when applicable, actual arithmetic transforms are used, in case of specific and complex transforms we bake LUTs from OCIO. This unfortunately incurs a pretty high memory cost.
 
-Despite the inner workings of ACES being ported from UE, the function provided is tweaked to behave more in-line with modern tonemappers. It may also be tweaked per parameter, by defining **slope, toe, shoulder, black_c and white_c** with *#define* prior to including the header.
+Despite the inner workings of ACES being ported from UE, the function provided is tweaked to behave more in-line with modern tonemappers, albeit the method is hacky to say the least. To control such behavior, use **sat_preservation and hue_preservation**. It may also be tweaked per parameter, by defining **slope, toe, shoulder, black_c and white_c** with *#define* prior to including the header.
 
 ## Docs
 Have fun learning the names!
