@@ -13,6 +13,8 @@ Uniforms are generally reserved for... uniform stuff. For future support, things
 
 These uniforms must be hidden from UI to avoid undebuggable user error.
 
+FOV is to be provided in radians. Mostly to save a few ops here and there.
+
 ## Constants
 
 1. PI
@@ -24,4 +26,4 @@ These uniforms must be hidden from UI to avoid undebuggable user error.
 
 ## Uniforms
 
-1. FOV = 90.0
+1. FOV = HALF_PI
