@@ -41,6 +41,7 @@ A large collection of tonemappers is provided. This is because for the few times
 
 
 And a few planned ones:
+
 5. ACES 2.0
 6. [AgX](https://github.com/sobotka/AgX-S2O3)
 7. [GT7](https://blog.selfshadow.com/publications/s2025-shading-course/pdi/supplemental/gt7_tone_mapping.cpp)
