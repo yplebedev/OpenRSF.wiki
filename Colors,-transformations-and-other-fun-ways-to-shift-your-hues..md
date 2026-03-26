@@ -14,6 +14,8 @@ The BackBuffer contains data in an sRGB format in most titles. We recommend the 
 6. [OkLab and OkLCh](https://bottosson.github.io/posts/oklab/)(see link)
 7. [ACEScg](https://docs.acescentral.com/encodings/acescg/#naming-convention)
 
+Warning! HLG support is shaky or outright missing.
+
 We recommend transforming into a wide-gamut scene-referred space, by first going linear, and then optionally applying one of of the predefined inverse-tonemappers, and transforming into something like ACEScg for general workflows, and OkLab for color processing. Before presenting, the image must be tonemapped, as automatic clamping is hardly useful, and transformed into its native color space. Make sure to mirror the order of operations, essentially keeping track of a transformation "stack".
 
 Keep in mind that mos tonemappers are meant to operate in linear, so apply gamma correction before using them!
@@ -22,7 +24,7 @@ Keep in mind that mos tonemappers are meant to operate in linear, so apply gamma
 
 Inverse tonemapping serves to attempt to recover game HDR data, or make it up, with an ad-hoc function. We provide a few useful ones:
 
-1. [Luma-aware Reinhard](https://github.com/yplebedev/UjelFX-ReShade-Effect-Pack-by-BFB/blob/d2e5713343b4f50175f4fd83e2c91a416c379b95/reshade-shaders/Shaders/UjelFX/UjelFX_includes/UjelUtilities.fxh#L58)
+1. [Luma-corrected Reinhard](https://github.com/yplebedev/UjelFX-ReShade-Effect-Pack-by-BFB/blob/d2e5713343b4f50175f4fd83e2c91a416c379b95/reshade-shaders/Shaders/UjelFX/UjelFX_includes/UjelUtilities.fxh#L58)
 2. [Lottes](https://www.shadertoy.com/view/Xdd3Rr)
 
 While extra efforts could be made to match some common operators, it's relatively niche as a use-case.
@@ -45,28 +47,6 @@ And a few planned ones:
 7. [GT7](https://blog.selfshadow.com/publications/s2025-shading-course/pdi/supplemental/gt7_tone_mapping.cpp)
 8. [Uncharted 2](http://filmicworlds.com/blog/filmic-tonemapping-operators/)
 
-While, when applicable, actual arithmetic transforms are used, in case of specific and complex transforms we bake LUTs from OCIO. This unfortunately incurs a pretty high memory cost.
-
-Despite the inner workings of ACES being ported from UE, the function provided is tweaked to behave more in-line with modern tonemappers, albeit the method is hacky to say the least. To control such behavior, use **sat_preservation and hue_preservation**. It may also be tweaked per parameter, by defining **slope, toe, shoulder, black_c and white_c** with *#define* prior to including the header.
-
-## Docs
-Have fun learning the names!
-
-    float3 getAutoLSRGB(float3 BackBufferColor)
-    float3 getInverse(float3 ToDisplay)
-    float3 getSRGB(float3 linearSRGB)
-    float3 getLSRGB(float3 sRGB)
-    float3 lin2ok(float3 lsRGB)
-    float3 ok2lin(float3 oklab)
-    float3 lsrbg2xyz(float3 rgb)
-    float3 xyz2lsrgb(float3 xyz)
-    float3 xyz2aces2065(float3 xyz)
-    float3 aces20652cg(float3 ACES2065_1)
-    float3 cg2aces2065(float3 cg)
-    float3 aces20652xyz(float3 ACES2065_1)
-    float3 xyz2cg(float3 xyz)
-    float3 cg2xyz(float3 cg)
-
 ## Good Practices
 
 1. Use the simplest and shortest set of transforms unless absolutely necessary
@@ -75,4 +55,3 @@ Have fun learning the names!
 4. Separate luminance and color operations
 
    4.1 Abuse OkLab
-5. Explicitly transform; while automatic methods do exist on the preprocessor base, it's highly **not** recommended to use them for large projects
