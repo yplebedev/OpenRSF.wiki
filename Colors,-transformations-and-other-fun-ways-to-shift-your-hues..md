@@ -4,21 +4,21 @@ Color transformations are a somewhat complicated matter, and I won't even preten
 
 ## Color spaces
 
-The BackBuffer contains data in an sRGB format in most titles. We recommend the developer to conditionally handle scRGB and other types of HDR data explicitly using [preprocessors](https://github.com/crosire/reshade-shaders/blob/slim/REFERENCE.md#macros). But for simplicity's sake, the header provides you with automagical transformers and getter. Most color space definitions are ported directly from [OpenColorIO](https://github.com/AcademySoftwareFoundation/OpenColorIO). Defined are transformations for:
+The BackBuffer contains data in an sRGB format in most titles. We recommend the developer to conditionally handle scRGB and other types of HDR data explicitly using [preprocessors](https://github.com/crosire/reshade-shaders/blob/slim/REFERENCE.md#macros). But for simplicity's sake, the header provides you with automagical transformers and getters. Defined are transformations for:
 
 1. [sRGB](https://www.color.org/chardata/rgb/srgb.xalter)
-2. Linear sRGB (identical to sRGB, minus the EOTF, not normalized)
+2. Rec.709 (identical to sRGB, minus the EOTF, not normalized)
 3. [scRGB](https://www.color.org/chardata/rgb/scrgb.xalter)
 4. [HDR10 ST2084](https://hdr10plus.org/wp-content/uploads/2024/01/HDR10_Ecosystem_Whitepaper.pdf)
 5. [CIE XYZ](https://en.wikipedia.org/wiki/CIE_1931_color_space)
 6. [OkLab and OkLCh](https://bottosson.github.io/posts/oklab/)(see link)
 7. [ACEScg](https://docs.acescentral.com/encodings/acescg/#naming-convention)
 
-Warning! HLG support is shaky or outright missing.
+Keep in mind, you may have to jump around a few spaces to get where you need.
 
-We recommend transforming into a wide-gamut scene-referred space, by first going linear, and then optionally applying one of of the predefined inverse-tonemappers, and transforming into something like ACEScg for general workflows, and OkLab for color processing. Before presenting, the image must be tonemapped, as automatic clamping is hardly useful, and transformed into its native color space. Make sure to mirror the order of operations, essentially keeping track of a transformation "stack".
+I recommend transforming into a wide-gamut scene-referred space, by first going linear, and then optionally applying one of of the predefined inverse-tonemappers, and transforming into something like ACEScg for general workflows, and OkLab for color processing. Before presenting, the image must be tonemapped, as automatic clamping is hardly useful, and transformed into its native color space. Make sure to mirror the order of operations, essentially keeping track of a transformation "stack".
 
-Keep in mind that mos tonemappers are meant to operate in linear, so apply gamma correction before using them!
+Keep in mind that most tonemappers are meant to operate in linear, so apply gamma correction!
 
 ## Inverse Tonemapping
 
@@ -29,23 +29,15 @@ Inverse tonemapping serves to attempt to recover game HDR data, or make it up, w
 
 While extra efforts could be made to match some common operators, it's relatively niche as a use-case.
 
-We also recommend pairing an inverse tonemapper with the same one for tonemapping. This helps protect the image's original contrast, whitepoint and exposure. Strafing off of this general rule may lead to perceptually nicer images, particularly because of the filmic toe. However, this makes things like bloom would now have less consistent results as the added complexity screws with luminance levels.
+We also recommend pairing an inverse tonemapper with the same one for tonemapping. This helps protect the image's original contrast, whitepoint and exposure. Strafing off of this general rule may lead to perceptually nicer images, eg. because of the filmic toe. However, this makes things like bloom would now have less consistent results as the added complexity screws with luminance levels. I personally follow the unix philosophy.
 
 ## Tonemappers
 
-A large collection of tonemappers is provided. This is because for the few times where you will "just tonemap", getting the perfect look for a certain scenario may be desired. Always pair a tonemapper with HDR data! Some tonemappers may take in a specific color space. Failing to transform those correctly will create noticeably incorrect colors.
+A collection of tonemappers is provided. Always pair a tonemapper with HDR data! 
 
-1. [Luma-aware Reinhard](https://github.com/yplebedev/UjelFX-ReShade-Effect-Pack-by-BFB/blob/d2e5713343b4f50175f4fd83e2c91a416c379b95/reshade-shaders/Shaders/UjelFX/UjelFX_includes/UjelUtilities.fxh#L58)
+1. [ORSF's Framework tonemaper (default)](https://github.com/yplebedev/UjelFX-ReShade-Effect-Pack-by-BFB/blob/d2e5713343b4f50175f4fd83e2c91a416c379b95/reshade-shaders/Shaders/UjelFX/UjelFX_includes/UjelUtilities.fxh#L58)
 2. [Lottes](https://www.shadertoy.com/view/Xdd3Rr)
-3. ["Modernized" Legacy Unreal Engine ACES port](https://github.com/yplebedev/UjelFX-ReShade-Effect-Pack-by-BFB/blob/d2e5713343b4f50175f4fd83e2c91a416c379b95/reshade-shaders/Shaders/UjelFX/UjelFX_includes/UjelUtilities.fxh#L74)
-
-
-And a few planned ones:
-
-5. ACES 2.0
-6. [AgX](https://github.com/sobotka/AgX-S2O3)
-7. [GT7](https://blog.selfshadow.com/publications/s2025-shading-course/pdi/supplemental/gt7_tone_mapping.cpp)
-8. [Uncharted 2](http://filmicworlds.com/blog/filmic-tonemapping-operators/)
+3. ["Modernized" Legacy Unreal Engine ACES port](https://github.com/yplebedev/UjelFX-ReShade-Effect-Pack-by-BFB/blob/d2e5713343b4f50175f4fd83e2c91a416c379b95/reshade-shaders/Shaders/UjelFX/UjelFX_includes/UjelUtilities.fxh#L74) OkSlop
 
 ## Good Practices
 
