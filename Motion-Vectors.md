@@ -9,5 +9,5 @@ The way optical flow is done is entirely up to the implementation but, they must
 ## Good practices
 
 1. Subpixel flow generation isn’t mandatory, but is highly advised for TAA support
-2. On use, rejection masks may have to be expanded by one pixel for TAA support and to alleviate ghosting.
+2. On generation, rejection masks have to be expanded by one pixel for TAA support and to alleviate ghosting.
 
